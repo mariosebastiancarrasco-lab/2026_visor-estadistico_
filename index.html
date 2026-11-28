@@ -1,11 +1,9 @@
-
-100%
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mapa Educativo Provincial - Ministerio de Educación - Jujuy</title>
+  <title>Mapa Educativo Provincial - Padrón 2026 - Ministerio de Educación - Jujuy</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -33,7 +31,7 @@
       display:flex;flex-direction:column;z-index:1000;border-right:1px solid var(--border)
     }
     .header-panel{
-      padding:24px;background:linear-gradient(135deg,var(--azul-osc),var(--azul));color:#fff
+      padding:24px;background:linear-gradient(135deg,var(--azul-osc),var(--azul));color:#fff    
     }
     .header-panel h1{font-size:18px;font-weight:700;margin-bottom:4px;letter-spacing:-.5px}
     .header-panel p{font-size:12px;opacity:.8}
@@ -154,12 +152,12 @@
 <body>
   <div id="sidebar">
     <div class="header-panel">
-      <h1>Mapa Educativo Provincial</h1>
+      <h1>Mapa Educativo Provincial - Padrón 2026</h1>
       <p>Ministerio de Educación - Jujuy</p>
     </div>
 
     <div class="stats-container">
-      <span style="font-size:13px;font-weight:500;color:#475569">Establecimientos</span>
+      <span style="font-size:13px;font-weight:500;color:#475569">Establecimientos</span>    
       <span id="total-badge" class="counter-badge">Cargando...</span>
     </div>
 
@@ -295,7 +293,7 @@ const COLORES = {
 };
 const ETIQ_CAT = {
   Inicial:'Inicial', Primario:'Primario', Secundario:'Secundario',
-  Superior:'Superior no universitario', FP:'Formación profesional', Otros:'Otros / sin dato'
+  Superior:'Superior no universitario', FP:'Formación profesional', Otros:'Comun No Formal'
 };
 const GESTION = {
   'ESTATAL':'Estatal', 'PRIVADO':'Privado', 'GESTION SOCIALCOOPERATIVA':'Social / Cooperativa'
