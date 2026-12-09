@@ -153,12 +153,20 @@
       #stats-panel{overflow:visible}
       .stats-body{overflow:visible}
     }
-  </style>
+  
+#modal-cue{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100000;align-items:center;justify-content:center}
+#modal-cue.open{display:flex}
+#modal-cue .box{width:min(900px,92vw);height:80vh;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#modal-cue .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#011174;color:#fff;font-size:13px;font-weight:700}
+#modal-cue .bar a{color:#5DEBFD;font-size:12px;margin-right:14px;text-decoration:none}
+#modal-cue .bar button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+#modal-cue iframe{flex:1;border:0;width:100%}
+</style>
 </head>
 <body>
  <div id="sidebar">
-  <div class="header-panel header-logo" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;">
-    <img src="logoministerio2026.png" alt="Logo Ministerio de Educación Jujuy" style="height: 50px;">                                             <!--PARA CAMBIAR TAMAÑO DE LOGO--> 
+  <div class="header-panel header-logo" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
+    <img src="logoministerio2026.png" alt="Logo Ministerio de Educación Jujuy" style="height: 60px;">
     <h1 style="margin: 0;">Mapa Educativo Provincial</h1>
   </div>
 
@@ -223,8 +231,8 @@
         </select>
       </div>
 
-      <button class="btn-reset" onclick="resetFilters()" style="color: black;">Restablecer Filtros</button>   <!--CAMBIAR ESTILO BOTTON-->
-      <p class="fuente">Fuente: Secretaría de Planeamiento Estratégico Educativo<br>Ministerio de Educación de Jujuy</p>
+      <button class="btn-reset" onclick="resetFilters()">Restablecer Filtros</button>
+      <p class="fuente">Fuente: Secretaría de Planeamiento Educativo<br>Ministerio de Educación de Jujuy</p>
     </div>
 
   </div>
@@ -275,6 +283,7 @@
     </div>
   </aside>
 
+<div id="modal-cue"><div class="box"><div class="bar"><span id="modal-cue-title">Información</span><span><a id="modal-cue-ext" href="#" target="_blank" rel="noopener noreferrer">Abrir en pestaña nueva ↗</a><button type="button" onclick="cerrarModalCue()" aria-label="Cerrar">&times;</button></span></div><iframe id="modal-cue-frame" src="about:blank"></iframe></div></div>
 <script>
 /* Datos: un registro por establecimiento.
    x,y = longitud/latitud (WGS84) · n = nombre · t = tipo · l = localidad · c = CUE
@@ -283,7 +292,7 @@ const RAW = [{"x":-65.308027,"y":-24.18301,"n":"INSTITUTO SUPERIOR MANUEL BELGRA
 
 const MODALIDADES = { C:'Común', E:'Especial', A:'Adultos', H:'Hospitalaria y domiciliaria' };
 const NIVELES = {
-  JMATERNA:'Inicial - Jardín maternal', JINFANTE:'Inicial - Jardín de infantes', PRIMARIO:'Primario',
+  JMATERNA:'Inicial-Jardín maternal', JINFANTE:'Inicial-Jardín de infantes', PRIMARIO:'Primario',
   SECUNDAR:'Secundario', SNU:'Superior no universitario', FPROFESI:'Formación profesional',
   NOFORMAL:'Educación no formal'
 };
@@ -298,7 +307,7 @@ const COLORES = {
   Superior:'#0d9488', FP:'#9333ea', Otros:'#64748b'
 };
 const ETIQ_CAT = {
-  Inicial:'Inicial (corresponde a Jardín maternal y/o de Infantes)', Primario:'Primario', Secundario:'Secundario',
+  Inicial:'Inicial (corresponde a Jardín Maternal y/o de Infantes', Primario:'Primario', Secundario:'Secundario',
   Superior:'Superior no universitario', FP:'Formación profesional', Otros:'Común / No Formal'
 };
 const GESTION = {
@@ -370,6 +379,50 @@ const markerCluster = L.markerClusterGroup({
 });
 const allMarkers = [];
 
+/* Pegar vinculo de github: ver mas infrmacion se llama pegá el enlace de "Compartir" (acceso: cualquier persona con el enlace) */
+
+const LINKS_CUE = {
+  '380000200': 'https://mariosebastiancarrasco-lab.github.io/380000200_esc-396-rocha-s_ssj/'
+};
+
+/* Fichas técnicas en Google Drive: pegá el enlace de "Compartir" (acceso: cualquier persona con el enlace) */
+const FICHAS_CUE = {
+  '380000200': 'https://mariosebastiancarrasco-lab.github.io/ficha_380000200/'
+};
+
+function driveEmbed(u){
+  const m = String(u).match(/\/d\/([\w-]+)/) || String(u).match(/[?&]id=([\w-]+)/);
+  return m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : u;
+}
+
+function abrirModalCue(u, titulo, ext){
+  document.getElementById('modal-cue-frame').src = u;
+  document.getElementById('modal-cue-ext').href = ext || u;
+  document.getElementById('modal-cue-title').textContent = titulo || 'Información';
+  document.getElementById('modal-cue').classList.add('open');
+}
+function cerrarModalCue(){
+  document.getElementById('modal-cue').classList.remove('open');
+  document.getElementById('modal-cue-frame').src = 'about:blank';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarModalCue(); });
+document.addEventListener('click', e => { if(e.target.id === 'modal-cue') cerrarModalCue(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.btn-link-cue');
+  if(b){ e.preventDefault(); abrirModalCue(b.dataset.url, b.dataset.titulo, b.dataset.ext); }
+});
+
+function linkCueHtml(cue){
+  const k = String(cue || '').replace(/\D/g,'');
+  const estilo = 'display:block;margin-top:8px;padding:8px 10px;color:#fff;border-radius:8px;text-align:center;font-weight:700;font-size:12px;text-decoration:none;';
+  let h = '';
+  /* const u = LINKS_CUE[k];
+  if(u) h += '<a href="' + u + '" class="btn-link-cue" data-url="' + u + '" data-ext="' + u + '" data-titulo="CUE ' + k + '" style="' + estilo + 'background:#0324FC">Click para ver Institución</a>';*/  /*SE ANULO EL BOTON DEL POPUP PROVISORIAMENTE */
+  const f = FICHAS_CUE[k];
+  if(f) h += '<a href="' + f + '" class="btn-link-cue" data-url="' + driveEmbed(f) + '" data-ext="' + f + '" data-titulo="Ficha técnica - CUE ' + k + '" style="' + estilo + 'background:#011174">Ficha Técnica</a>';
+  return h;
+}
+
 function popupHtml(p){
   const porMod = {};
   p.flags.forEach(f => {
@@ -392,7 +445,8 @@ function popupHtml(p){
       <div class="popup-row"><span class="popup-lbl">Región</span><span>${esc(p.region) || '-'}</span></div>
       <div class="popup-row"><span class="popup-lbl">Ámbito</span><span>${esc(p.ambito) || '-'}</span></div>
       <div class="popup-row"><span class="popup-lbl">Gestión</span><span>${esc(p.gestion) || '-'}</span></div>
-      <div class="popup-niveles"><span class="popup-lbl">Oferta Educativa/Modalidad</span>${niveles}</div>
+      <div class="popup-niveles"><span class="popup-lbl">Oferta educativa</span>${niveles}</div>
+      ${linkCueHtml(p.cue)}
     </div>`;
 }
 
@@ -564,7 +618,7 @@ document.getElementById(ids.q).addEventListener('input', () => {
 
 L.control.layers(baseLayers, null, { collapsed:true }).addTo(map);
 
-const legend = L.control({ position:'bottomleft' });                                <!--PARA CAMBIAR LEYENDA DE MAPA LEFT IZQUIERDA-->
+const legend = L.control({ position:'bottomleft' });
 legend.onAdd = () => {
   const d = L.DomUtil.create('div', 'legend');
   d.innerHTML = '<b>Nivel principal</b>' + Object.keys(COLORES)
