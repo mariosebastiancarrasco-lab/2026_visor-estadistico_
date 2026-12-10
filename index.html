@@ -621,7 +621,7 @@ L.control.layers(baseLayers, null, { collapsed:true }).addTo(map);
 const legend = L.control({ position:'bottomleft' });
 legend.onAdd = () => {
   const d = L.DomUtil.create('div', 'legend');
-  d.innerHTML = '<b>Nivel principal</b>' + Object.keys(COLORES)
+  d.innerHTML = '<b>Nivel/es - Modalidad/es</b>' + Object.keys(COLORES)
     .map(c => `<div><i style="background:${COLORES[c]}"></i>${ETIQ_CAT[c]}</div>`).join('');
   return d;
 };
