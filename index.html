@@ -234,6 +234,103 @@
        <a href="https://sites.google.com/view/mapa-educativo-jujuy/glosario-t%C3%A9cnico?pli=1&authuser=0" target="_blank" rel="noopener noreferrer"><br>Glosario Educativo</a>
       </p>
       <button class="btn-reset" onclick="resetFilters()">Restablecer Filtros</button>
+      <!-- PARA INGRESAR TEXTO SOLO EN MARGEN IZQUIERDO y reducir espacio enterlineado-->
+
+<p class="fuente" style="line-height: 1; margin:8px 0;">
+    <a>Accesos directos </a>
+</p>
+
+<!-- 1. Enlace en la barra lateral PARA METADATOS-->
+<p class="fuente">
+    <a href="javascript:void(0);" onclick="abrirMetadatos()">Metadatos</a>
+</p>
+
+<!-- 2. Ventana Modal para METADATOS (Pegar antes de </body>) -->
+<div id="modalMetadatos" onclick="cerrarMetadatosAfuera(event)" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:99999; justify-content:center; align-items:center;">
+  <div style="background:#fff; width:90%; max-width:750px; height:75vh; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+    
+    <!-- Barra superior azul -->
+    <div style="background:#00338d; color:#fff; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; flex-shrink:0;">
+      <span style="font-weight:bold; font-size:15px;">Metadatos - Mapa Educativo Provincial</span>
+      <div>
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer" style="color:#fff; text-decoration:none; font-size:13px; margin-right:15px;">Abrir en pestaña nueva ↗</a>
+        <button type="button" onclick="cerrarMetadatos()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer; line-height:1;">&times;</button>
+      </div>
+    </div>
+
+    <!-- Visor directo de Google Drive (funciona para imagen y PDF) -->
+    
+    <iframe 
+      src="https://drive.google.com/file/d/1ltrcFvm1K2YcCStZ10jIfWzMYkCcqZrv/preview" 
+      style="width:100%; height:100%; border:none; flex-grow:1;" 
+      allow="autoplay">
+    </iframe>
+
+
+  </div>
+</div>
+
+<!-- 3. Funciones para abrir y cerrar Metadatos -->
+<script>
+  function abrirMetadatos() {
+    document.getElementById('modalMetadatos').style.display = 'flex';
+  }
+  function cerrarMetadatos() {
+    document.getElementById('modalMetadatos').style.display = 'none';
+  }
+  function cerrarMetadatosAfuera(event) {
+    if (event.target.id === 'modalMetadatos') {
+      cerrarMetadatos();
+    }
+  }
+</script>
+
+
+<!-- 1. Enlace en la barra lateral PARA GLOSARIO-->
+<p class="fuente">
+    <a href="javascript:void(0);" onclick="abrirGlosario()">Glosario</a>
+</p>
+
+<!-- 2. Ventana Modal para GLOSARIO (Pegar antes de </body>) -->
+<div id="modalGlosario" onclick="cerrarGlosarioAfuera(event)" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:99999; justify-content:center; align-items:center;">
+  <div style="background:#fff; width:90%; max-width:750px; height:75vh; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+    
+    <!-- Barra superior azul -->
+    <div style="background:#00338d; color:#fff; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; flex-shrink:0;">
+      <span style="font-weight:bold; font-size:15px;">Glosario - Mapa Educativo Provincial</span>
+      <div>
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer" style="color:#fff; text-decoration:none; font-size:13px; margin-right:15px;">Abrir en pestaña nueva ↗</a>
+        <button type="button" onclick="cerrarGlosario()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer; line-height:1;">&times;</button>
+      </div>
+    </div>
+
+    <!-- Visor directo de Google Drive (funciona para imagen y PDF) -->
+    
+    <iframe 
+      src="https://drive.google.com/file/d/1qXYLX4kGxseoPwqScXQ9CR5DUU9Cg-zh/preview" 
+      style="width:100%; height:100%; border:none; flex-grow:1;" 
+      allow="autoplay">
+    </iframe>
+
+
+  </div>
+</div>
+
+<!-- 3. Funciones para abrir y cerrar Glosario -->
+<script>
+  function abrirGlosario() {
+    document.getElementById('modalGlosario').style.display = 'flex';
+  }
+  function cerrarGlosario() {
+    document.getElementById('modalGlosario').style.display = 'none';
+  }
+  function cerrarGlosarioAfuera(event) {
+    if (event.target.id === 'modalGlosario') {
+      cerrarGlosario();
+    }
+  }
+</script>
+_________________________________________________________________
       <p class="fuente">Fuente: Secretaría de Planeamiento Estratégico Educativo<br>Ministerio de Educación de Jujuy</p>
       <p class="fuente">Puntos de Contacto:Secretaría de Planeamiento Estratégico (spee.secretaria@jujuy.edu.ar) , Dirección de Planeamiento, Información y Evaluación Educativa (spee.dpiee@jujuy.edu.ar) , Mapa Educativo (spee.dpiee.mapaeducativo@jujuy.edu.ar)</p>
     </div>
