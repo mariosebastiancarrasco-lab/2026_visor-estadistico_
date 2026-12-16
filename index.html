@@ -339,6 +339,51 @@ _______________________________________
     }
   }
 </script>
+
+      <!-- 1. Enlace en la barra lateral PARA VIDEOTUTORIAL-->
+<p class="fuente">
+    <a href="javascript:void(0);" onclick="abrirVideotutorial()">Videotutorial</a>
+</p>
+
+<!-- 2. Ventana Modal para Videotutorial (Pegar antes de </body>) -->
+<div id="modalVideotutorial" onclick="cerrarVideotutorialAfuera(event)" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:99999; justify-content:center; align-items:center;">
+  <div style="background:#fff; width:90%; max-width:750px; height:75vh; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+    
+    <!-- Barra superior azul -->
+    <div style="background:#00338d; color:#fff; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; flex-shrink:0;">
+      <span style="font-weight:bold; font-size:15px;">Videotutorial - Mapa Educativo Provincial</span>
+      <div>
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer" style="color:#fff; text-decoration:none; font-size:13px; margin-right:15px;">Abrir en pestaña nueva ↗</a>
+        <button type="button" onclick="cerrarVideotutorial()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer; line-height:1;">&times;</button>
+      </div>
+    </div>
+
+    <!-- Visor directo de Google Drive (funciona para imagen y PDF) -->
+    
+    <iframe 
+      src="https://drive.google.com/file/d/10JTeLz9AMk2YKMG9qEGHoLzoSoj3tQYx/preview" 
+      style="width:100%; height:100%; border:none; flex-grow:1;" 
+      allow="autoplay">
+    </iframe>
+
+
+  </div>
+</div>
+
+<!-- 3. Funciones para abrir y cerrar Videotutorial -->
+<script>
+  function abrirVideotutorial() {
+    document.getElementById('modalVideotutorial').style.display = 'flex';
+  }
+  function cerrarVideotutorial() {
+    document.getElementById('modalVideotutorial').style.display = 'none';
+  }
+  function cerrarVideotutorialAfuera(event) {
+    if (event.target.id === 'modalVideotutorial') {
+      cerrarVideotutorial();
+    }
+  }
+</script>
 _______________________________________
       <p class="fuente">Fuente: Secretaría de Planeamiento Estratégico Educativo<br>Ministerio de Educación de Jujuy</p>
       <p class="fuente">Puntos de Contacto:Secretaría de Planeamiento Estratégico (spee.secretaria@jujuy.edu.ar) , Dirección de Planeamiento, Información y Evaluación Educativa (spee.dpiee@jujuy.edu.ar) , Mapa Educativo (spee.dpiee.mapaeducativo@jujuy.edu.ar)</p>
